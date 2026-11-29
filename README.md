@@ -55,8 +55,8 @@ npm run validate:offers -- data/offers.template.csv
 Trusted local imports only (service role stays in your shell, never the browser):
 
 ```bash
-npm run offers:import --workspace apps/web -- data/offers.csv --dry-run
 npm run offers:import --workspace apps/web -- data/offers.csv
+npm run offers:import --workspace apps/web -- data/offers.csv --apply
 ```
 
 Imported offers start as draft and are not publicly visible until separately reviewed and activated.
