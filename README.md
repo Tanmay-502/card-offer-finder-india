@@ -30,7 +30,7 @@ CardScout is an India-focused, mobile-first offer finder for shopping and ticket
 - supabase/migrations — database schema and RLS
 - supabase/seed — platforms and placeholder catalogue
 - data — CSV template and validation
-- docs — product, architecture, security, decisions and backlog
+- docs — product, architecture, security, decisions, local verification, Supabase/OAuth setup and backlog
 - .github — CI, PR and issue templates
 
 ## Requirements and local development
@@ -53,6 +53,8 @@ For local CSV validation:
 npm run validate:offers -- data/offers.template.csv
 ```
 
+Local CSV files other than `data/offers.template.csv` are ignored by Git. Do not add real offer datasets to the repository; canonical offer records belong in Supabase. Any temporary local CSV must stay untracked and outside source control.
+
 Trusted local imports only (service role stays in your shell, never the browser):
 
 ```bash
@@ -61,6 +63,8 @@ npm run offers:import --workspace apps/web -- data/offers.csv --apply
 ```
 
 Imported offers start as draft and are not publicly visible until separately reviewed and activated.
+
+See [Local verification](docs/LOCAL_VERIFICATION.md) for exact Windows PowerShell clone/install/lint/type-check/test/build commands and [Supabase + Google OAuth setup](docs/SUPABASE_GOOGLE_OAUTH.md) for provider redirect URLs and local environment configuration.
 
 ## Database setup
 
