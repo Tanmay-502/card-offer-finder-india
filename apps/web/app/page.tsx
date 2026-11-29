@@ -49,6 +49,8 @@ export default async function HomePage() {
             </div>
             <label htmlFor="amount" className="block font-semibold">Order amount (₹)</label>
             <input id="amount" name="amount" type="number" min="0.01" step="0.01" required placeholder="e.g. 2500" className="w-full rounded-xl border border-slate-300 p-3" />
+            <label htmlFor="tickets" className="block font-semibold">Ticket count (for bookings)</label>
+            <input id="tickets" name="tickets" type="number" min="0" step="1" defaultValue="0" className="w-full rounded-xl border border-slate-300 p-3" />
             <button className="w-full rounded-xl bg-blue-950 px-5 py-3 font-semibold text-white">Find offers</button>
           </form>}
       </div>
