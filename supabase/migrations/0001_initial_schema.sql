@@ -73,7 +73,7 @@ create policy "public reads non-placeholder banks" on public.banks for select to
 create policy "public reads non-placeholder cards" on public.card_products for select to anon,authenticated using(is_placeholder=false);
 create policy "public reads active platforms" on public.platforms for select to anon,authenticated using(is_active=true);
 create policy "public reads verified active current offers" on public.offers for select to anon,authenticated using(
- status='active' and verified_at is not null and valid_from <= now() and (valid_to is null or valid_to >= now())
+ status='active' and verified_at is not null and verified_at <= now() and valid_from <= now() and (valid_to is null or valid_to >= now())
 );
 create policy "users read own cards" on public.user_cards for select to authenticated using(auth.uid()=user_id);
 create policy "users add own cards" on public.user_cards for insert to authenticated with check(auth.uid()=user_id);
