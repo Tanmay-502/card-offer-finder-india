@@ -1,0 +1,9 @@
+import type { MetadataRoute } from "next";
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    name: "CardScout — Card Offer Finder", short_name: "CardScout",
+    description: "Compare verified Indian bank-card offers.", start_url: "/", display: "standalone",
+    background_color: "#f7f8fc", theme_color: "#172554",
+    icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }],
+  };
+}
