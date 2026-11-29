@@ -7,8 +7,8 @@
 5. Install Node.js 22+, Git and Supabase CLI.
 6. From repository root: npm install.
 7. Link Supabase: supabase login; supabase link --project-ref YOUR_PROJECT_REF.
-8. Review SQL, then apply: supabase db push.
-9. Seed reference data: supabase db seed. PLACEHOLDER bank/card rows are intentionally not visible to public users.
+8. Preview the remote changes: supabase db push --dry-run --remote.
+9. On this fresh development project only, apply schema + placeholder seed rows: supabase db push --include-seed --remote. Do not use --include-seed for production. PLACEHOLDER bank/card rows are intentionally hidden from public reads.
 10. Run npm run dev and open http://localhost:3000.
 11. Open a pull request to confirm CI.
 12. Export a database backup manually and document restoration.
