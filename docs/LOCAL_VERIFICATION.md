@@ -93,3 +93,32 @@ When a command fails, copy:
 - `node --version` and `npm --version`.
 
 Before sharing logs, remove access tokens, passwords, email addresses and private URLs. Never share .env.local or secret values.
+
+## 7. Confirm GitHub Actions
+
+1. Open the repository on GitHub.
+2. Select the **Actions** tab.
+3. Open **CardScout CI** in the workflow list.
+4. Check the most recent run for the `main` branch. The run has two jobs: **Gitleaks secret scan** and **Lint, type-check, test and build**.
+5. Open each job and confirm every step is green.
+
+The workflow also supports a manual run: open **Actions → CardScout CI → Run workflow**, choose branch `main`, then select **Run workflow**.
+
+You can trigger it with GitHub CLI:
+
+```powershell
+gh workflow run ci.yml --repo Tanmay-502/card-offer-finder-india --ref main
+gh run list --repo Tanmay-502/card-offer-finder-india --workflow ci.yml --limit 10
+```
+
+If no workflow appears or no run starts:
+
+1. Open **Settings → Actions → General**.
+2. Under **Actions permissions**, choose **Allow all actions and reusable workflows** (or explicitly allow `actions/checkout`, `actions/setup-node` and `gitleaks/gitleaks-action`).
+3. Save the setting.
+4. Return to **Actions**. If the workflow has a disabled-workflow banner, select **Enable workflow**.
+5. Run **CardScout CI → Run workflow** manually.
+
+GitHub Actions is normally enabled by default, but repository settings can disable it or restrict allowed actions. See GitHub's [repository Actions settings guide](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository).
+
+The earlier empty commit-status response was not conclusive: GitHub commit status contexts are not the same as Actions check runs. The connected status lookup did not provide a complete view of push-triggered workflow runs. Use the Actions tab or the CLI commands above as the source of truth.
