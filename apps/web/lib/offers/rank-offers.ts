@@ -8,7 +8,7 @@ export interface OfferInput {
 export interface RankContext { orderPaise: number; tickets?: number; now?: Date }
 export interface RankedOffer {
   id: string; cardProductId: string; cardName: string | null; bankName: string | null;
-  effectiveSavingPaise: number; capPaise: number | null; minOrderPaise: number;
+  effectiveSavingPaise: number; capPaise: number | null; minOrderPaise: number; minTickets: number;
   monthlyLimit: number | null; validFrom: string; validTo: string | null; sourceUrl: string;
   verifiedAt: string; discountLabel: string;
 }
@@ -32,7 +32,7 @@ export function rankOffers(offers: OfferInput[], context: RankContext): RankedOf
     id: offer.id, cardProductId: offer.card_product_id,
     cardName: offer.card_products?.name ?? null, bankName: offer.card_products?.banks?.name ?? null,
     effectiveSavingPaise: savingFor(offer, context.orderPaise), capPaise: offer.cap_paise,
-    minOrderPaise: offer.min_order_paise, monthlyLimit: offer.monthly_limit,
+    minOrderPaise: offer.min_order_paise, minTickets: offer.min_tickets, monthlyLimit: offer.monthly_limit,
     validFrom: offer.valid_from, validTo: offer.valid_to, sourceUrl: offer.source_url,
     verifiedAt: offer.verified_at, discountLabel: offer.discount_type.replaceAll("_", " "),
   })).filter((offer) => offer.effectiveSavingPaise > 0)
