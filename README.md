@@ -69,10 +69,10 @@ See [Local verification](docs/LOCAL_VERIFICATION.md) for exact Windows PowerShel
 ## Database setup
 
 ```bash
-supabase login
-supabase link --project-ref YOUR_PROJECT_REF
-supabase db push --dry-run --remote
-supabase db push --include-seed --remote
+npx --yes supabase login
+npx --yes supabase link --project-ref YOUR_PROJECT_REF
+npx --yes supabase db push --dry-run --remote
+npx --yes supabase db push --include-seed --remote
 ```
 
 The seed command is for a fresh development project only. Never use seed data as a shortcut on a production database. Review migrations before applying them to any database containing important data.
