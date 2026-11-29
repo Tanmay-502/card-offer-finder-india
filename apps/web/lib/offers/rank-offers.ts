@@ -14,7 +14,9 @@ export interface RankedOffer {
 }
 function savingFor(offer: OfferInput, orderPaise: number): number {
   const percentage = offer.discount_type.endsWith("_percentage");
-  const raw = percentage ? Math.floor(orderPaise * offer.discount_value / 10000) : offer.discount_value;
+  const raw = percentage
+    ? Number((BigInt(orderPaise) * BigInt(offer.discount_value)) / 10000n)
+    : offer.discount_value;
   const capped = offer.cap_paise === null ? raw : Math.min(raw, offer.cap_paise);
   return Math.max(0, Math.min(orderPaise, capped));
 }
@@ -24,8 +26,9 @@ export function rankOffers(offers: OfferInput[], context: RankContext): RankedOf
   return offers.filter((offer) => {
     const from = Date.parse(offer.valid_from);
     const to = offer.valid_to ? Date.parse(offer.valid_to) : Number.POSITIVE_INFINITY;
-    return offer.status === "active" && Boolean(offer.source_url) && Boolean(offer.verified_at)
-      && Number.isFinite(Date.parse(offer.verified_at)) && Number.isFinite(from)
+    const verified = Date.parse(offer.verified_at);
+    return offer.status === "active" && Boolean(offer.source_url)
+      && Number.isFinite(verified) && verified <= nowMs && Number.isFinite(from)
       && nowMs >= from && nowMs <= to && context.orderPaise >= offer.min_order_paise
       && (context.tickets ?? 0) >= offer.min_tickets;
   }).map((offer) => ({
