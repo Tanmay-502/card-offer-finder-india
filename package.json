@@ -3,7 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "description": "A mobile-first Indian bank-card offer finder",
-  "workspaces": ["apps/web"],
+  "workspaces": [
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=22.0.0 <23",
+    "npm": ">=10.0.0 <11"
+  },
   "scripts": {
     "dev": "npm run dev --workspace apps/web",
     "build": "npm run build --workspace apps/web",
