@@ -1,11 +1,23 @@
+# Dependencies and build output
 node_modules/
 .next/
 out/
 build/
 coverage/
+
+# All environment files except the committed example
 .env
 .env.*
 !.env.example
+
+# Never commit real offer datasets, exports, or user-provided CSVs.
+*.csv
+!data/offers.template.csv
+data/imports/
+data/exports/
+data/private/
+
+# Logs and local tooling
 *.log
 npm-debug.log*
 .DS_Store
