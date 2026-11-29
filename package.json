@@ -1,0 +1,21 @@
+{
+  "name": "cardscout",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A mobile-first Indian bank-card offer finder",
+  "workspaces": ["apps/web"],
+  "scripts": {
+    "dev": "npm run dev --workspace apps/web",
+    "build": "npm run build --workspace apps/web",
+    "lint": "npm run lint --workspace apps/web",
+    "type-check": "npm run type-check --workspace apps/web",
+    "test": "npm test --workspace apps/web",
+    "validate:offers": "tsx data/scripts/validate-offers.ts"
+  },
+  "devDependencies": {
+    "csv-parse": "^6.1.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  },
+  "type": "module"
+}
