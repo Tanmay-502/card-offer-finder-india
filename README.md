@@ -35,10 +35,11 @@ CardScout is an India-focused, mobile-first offer finder for shopping and ticket
 
 ## Requirements and local development
 
-Node.js 22+ and npm 10+ are recommended.
+Node.js 22.x and npm 10.x are the supported baseline. The repository pins the Node major in `.nvmrc` and declares supported runtime ranges in `package.json`.
 
 ```bash
 npm install
+# First install generates the root package-lock.json; commit it after resolving dependencies.
 cp .env.example apps/web/.env.local
 # Fill in your own Supabase project URL and publishable key.
 npm run dev
@@ -74,7 +75,7 @@ The seed command is for a fresh development project only. Never use seed data as
 
 ## CI
 
-Pull requests run lint, TypeScript type-check, unit tests and production build using GitHub Actions.
+Pull requests run Gitleaks, lint, TypeScript type-check, unit tests and production build using GitHub Actions. CI currently uses `npm install` because this repository does not yet have a committed `package-lock.json`. After a successful local `npm install`, commit the generated root lockfile; then CI can switch to `npm ci` and dependency caching.
 
 ## Free-tier notes
 
