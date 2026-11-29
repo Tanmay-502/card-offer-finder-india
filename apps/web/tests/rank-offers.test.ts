@@ -18,6 +18,7 @@ describe("rankOffers", () => {
     const invalid = [
       { ...base, valid_to: "2026-11-01T00:00:00.000Z" }, { ...base, valid_from: "2027-01-01T00:00:00.000Z" },
       { ...base, status: "draft" }, { ...base, source_url: "" },
+      { ...base, verified_at: "2026-12-01T00:00:00.000Z" },
     ];
     expect(rankOffers(invalid, { orderPaise: 200000, now })).toHaveLength(0);
   });
