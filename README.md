@@ -66,11 +66,11 @@ Imported offers start as draft and are not publicly visible until separately rev
 ```bash
 supabase login
 supabase link --project-ref YOUR_PROJECT_REF
-supabase db push
-supabase db seed
+supabase db push --dry-run --remote
+supabase db push --include-seed --remote
 ```
 
-Review migrations before applying them to a database containing important data.
+The seed command is for a fresh development project only. Never use seed data as a shortcut on a production database. Review migrations before applying them to any database containing important data.
 
 ## CI
 
